@@ -12,7 +12,6 @@ public class Broker implements Observable {
 
     @Override
     public void subscribe(Observer observer) {
-        System.out.println("Subscribed: " + observer.getName());
         this.brokerageFirmsSubscribed.add(observer);
 
     }
@@ -26,14 +25,12 @@ public class Broker implements Observable {
         notifyObservers();
     }
 
-    public String getState() {
-        return this.state;
-    }
+
 
     @Override
     public void notifyObservers() {
         for (Observer observer : this.brokerageFirmsSubscribed) {
-            observer.update();
+            observer.update(this.state);
         }
     }
 }

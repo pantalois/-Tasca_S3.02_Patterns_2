@@ -1,23 +1,19 @@
 package com.sprint_3_2.model;
 
-import java.util.List;
+import java.util.Arrays;
+
+
+
+
 
 public class MestrePizzer {
 
-    public MestrePizzer() {
+    public Pizza createHawaiian(String size, String dough) {
+        return new PizzaHawaianaBuilder(size, dough).build();
+
     }
 
-    public void makePizzaHawaina(PizzaBuilder pizzaHawaiana) {
-        pizzaHawaiana.setSize("Small")
-                .setDough("Classic")
-                .setToppings(List.of("Cheese", "Pineaple", "Meat"));
+    public Pizza createVegetarian(String size, String dough) {
+        return new PizzaVegetarianaBuilder(size, dough).build();
     }
-
-    public void makePizzaVegetarian(PizzaBuilder pizzaVegetariana) {
-        pizzaVegetariana.setSize("Medium")
-                .setDough("Thin")
-                .setToppings(List.of("Cheese", "Onion", "Mushrooms"));
-    }
-
-
 }

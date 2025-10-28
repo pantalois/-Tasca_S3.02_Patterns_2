@@ -2,30 +2,15 @@ package com.sprint_3_2.model;
 
 import java.util.List;
 
-public class PizzaVegetarianaBuilder implements PizzaBuilder{
-    private String size;
-    private String dough;
-    private List<String> toppings;
+public class PizzaVegetarianaBuilder extends Pizza.PizzaBuilder {
 
-    @Override
-    public PizzaBuilder setSize(String size) {
-        this.size = size;
-        return this;
-    }
-
-    @Override
-    public PizzaBuilder setDough(String dough) {
-        this.dough = dough;
-        return this;
-    }
-
-    @Override
-    public PizzaBuilder setToppings(List<String> toppings) {
-        this.toppings = toppings;
-        return this;
-    }
-
-    public PizzaVegetariana build() {
-        return new PizzaVegetariana(size, dough, toppings);
+    public PizzaVegetarianaBuilder(String size, String dough){
+        this.setsize(size)
+                .setdough(dough)
+                .addTopping("Cheese")
+                .addTopping("Pineaple")
+                .addTopping("Lettuce")
+                .addTopping("Tomato");
     }
 }
+

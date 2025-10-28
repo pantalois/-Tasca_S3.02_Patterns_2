@@ -6,18 +6,10 @@ public class Main {
 
         MestrePizzer mestrePizzer = new MestrePizzer();
 
-        PizzaHawainaBuilder pizzaHawainaBuilder = new PizzaHawainaBuilder();
-        PizzaVegetarianaBuilder pizzaVegetarianaBuilder = new PizzaVegetarianaBuilder();
+        Pizza hawaiana = mestrePizzer.createHawaiian("Small", "Classic");
+        Pizza vegi = mestrePizzer.createHawaiian("Medium", "Thin");
 
-        mestrePizzer.makePizzaHawaina(pizzaHawainaBuilder);
-        mestrePizzer.makePizzaVegetarian(pizzaVegetarianaBuilder);
-
-
-        PizzaHawaiana pizzaHawaiana = pizzaHawainaBuilder.build();
-        PizzaVegetariana pizzaVegetarian = pizzaVegetarianaBuilder.build();
-
-        System.out.println(pizzaHawaiana);
-        System.out.println(pizzaVegetarian);
-
+        System.out.println(hawaiana);
+        System.out.println(vegi);
     }
 }

@@ -7,9 +7,16 @@ public class Main {
     public static void main(String[] args) {
 
         Broker broker = new Broker();
-        new BrokerageFirm("J.P.Morgan", broker);
-        BrokerageFirm loisFirm = new BrokerageFirm("Lois Firm", broker);
+        BrokerageFirm loisFirm = new BrokerageFirm("Lois Firm");
+        BrokerageFirm miguelFirm = new BrokerageFirm("Miguel Firm");
+        BrokerageFirm mariaFirm = new BrokerageFirm("María Firm");
 
+
+
+
+        broker.subscribe(loisFirm);
+        broker.subscribe(miguelFirm);
+        broker.subscribe(mariaFirm);
 
         broker.setState("Stock of INTEL down by 5%");
         broker.unsubscribe(loisFirm);
